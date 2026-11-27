@@ -8,3 +8,11 @@ Open `index.html` in a browser. It has two tabs:
 - **AI & computation**: the Enoch AI scroll-dating model, stylometry of the Pentateuch, handwriting analysis of the Arad letters, the Herculaneum scrolls, what each method can and can't do yet, and steps for trying the tools with free data and code.
 
 Compiled November 2026 from a research report. Dating bars in the charts are approximate summaries of each scholarly camp's position.
+
+## Notebooks
+
+| Notebook | What it does | Open |
+|---|---|---|
+| `notebooks/01_stylometry_pentateuch.ipynb` | Counts function words in Deuteronomy, Joshua–Kings, a Priestly sample and the Holiness Code to test whether a computer can tell the sources apart. A simplified take on the 2025 AI study of Genesis–Kings. | [Open in Colab](https://colab.research.google.com/github/Lrnvrybthksa/bible-scholarship-research/blob/main/notebooks/01_stylometry_pentateuch.ipynb) |
+
+Notebooks run free in Google Colab. They use the ETCBC/BHSA Hebrew Bible data through the `text-fabric` Python package.
