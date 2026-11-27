@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible Scholarship 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a careful research briefing for a serious independent learner; calm, exact, no hype.
+   IDEA: a scribe's manuscript page: black ink text, red-ink rubrics marking what matters, lapis for structure.
+   PICTURE: a dating spectrum of the Hebrew Bible across Iron Age, Persian and Hellenistic periods.
+   COLOUR and TYPE: white vellum, lapis #1f4aa8 field, vermilion rubric accent, ochre support; EB Garamond titles + Source Sans 3 body.
+   LAYOUT: lapis title band with finding and figures, spectrum chart right under it, then sections, each with one chart. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121420);--ink:light-dark(#18161f,#ebe7df);--mut:light-dark(#5f5c6b,#a7a3b4);
+--lap:light-dark(#1f4aa8,#86a6ff);--lapf:light-dark(#1f4aa8,#1a2a5c);--red:light-dark(#c8371f,#ff7d60);--och:light-dark(#b08a2e,#dcbc6c);
+--rule:light-dark(#e3e0ea,#2b2e3e);--band1:light-dark(#f5f6fb,#171a29);--band2:light-dark(#eceff8,#1d2133);--card:light-dark(#f7f7fb,#191c2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:200px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+h1,h2,h3{font-family:"EB Garamond",Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5.2vw,52px);font-weight:600}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:600;margin-bottom:14px}
+h3{font-size:22px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 14px;max-width:70ch}
+a{color:var(--lap)}
+.hero{background:var(--lapf);color:#fff}
+.hero p{color:#e4e9ff;font-size:18px}
+.hero .lede{max-width:62ch;margin-top:16px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.figs div{border-top:1px solid #ffffff55;padding-top:10px}
+.figs b{display:block;font:600 clamp(28px,3.4vw,40px)/1 "EB Garamond",serif;color:#fff}
+.figs span{font-size:14px;color:#d6defc;display:block;margin-top:6px}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg)}
+nav a{padding:10px 14px;border-radius:22px;text-decoration:none;color:var(--ink);font-size:15px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--band2);outline:2px solid var(--lap);outline-offset:-2px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.rub{color:var(--red);font-weight:700}
+.note{font-size:14px;color:var(--mut)}
+svg text{font-family:"Source Sans 3",sans-serif;fill:var(--ink)}
+svg .pl{font-size:13px;fill:var(--mut);font-weight:600}svg .rl{font-size:14px;font-weight:600}
+svg .tl{font-size:13px;fill:var(--mut)}svg .tk{stroke:var(--mut)}svg .num{font-size:11px;font-weight:700;fill:#fff}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.cols>div,.card{background:var(--card);border-radius:10px;padding:18px}
+.cols p,.card p{font-size:16px;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.alt{background:var(--band1)}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:22px 0 8px;position:relative}
+.spec>div{padding:34px 14px 0 0;position:relative;font-size:15px}
+.spec>div::before{content:"";position:absolute;top:12px;left:0;right:0;height:4px;background:var(--rule)}
+.spec>div::after{content:"";position:absolute;top:6px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--mut)}
+.spec>div.on::after{background:var(--red);border-color:var(--red)}.spec>div.on::before{background:var(--red)}
+.spec b{display:block;font-size:16px}.spec .who{color:var(--mut);display:block}
+.spec .tag{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--red)}
+.verdict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:12px;overflow:hidden;margin:20px 0}
+.verdict div{padding:20px}.verdict .won{background:var(--lapf);color:#fff}.verdict .won p{color:#e4e9ff}
+.verdict .not{background:var(--card);border:2px solid var(--red);border-left:0;border-radius:0 12px 12px 0}
+.verdict b{font:600 26px/1.1 "EB Garamond",serif;display:block;margin-bottom:6px}
+.verdict p{font-size:16px;margin:0}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--rule)}
+.tl li{position:relative;padding:0 0 16px 22px;font-size:16px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--lap)}
+.tl li.k::before{background:var(--red);border-color:var(--red)}
+.tl time{font-weight:700;display:block;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.n{white-space:nowrap}
+.meter{height:16px;background:var(--rule);border-radius:8px;overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:var(--lap);border-radius:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.stats b{display:block;font:600 34px/1 "EB Garamond",serif;color:var(--lap)}.stats span{font-size:14px;color:var(--mut)}
+.legend{columns:2 300px;column-gap:28px;padding:0;margin:18px 0 0;list-style:none;font-size:15px}
+.legend li{break-inside:avoid;display:flex;gap:10px;padding:5px 0}
+.legend .d{flex:none;width:24px;height:24px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.legend time{font-weight:700;white-space:nowrap;margin-right:4px}
+.keys{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-top:8px}
+.keys i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.watch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;padding:0;margin:0;list-style:none}
+.watch li{padding:12px 0;border-top:1px solid var(--rule);font-size:16px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.res a{font-weight:600}
+footer{font-size:14px;color:var(--mut)}
+footer li{margin-bottom:4px}
+.tabs{display:flex;gap:4px;padding:0 max(5vw,16px);background:var(--lapf)}
+.tabs a{color:#dfe6ff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:10px 10px 0 0;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.tabs a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.tabs .new{font-size:12px;background:var(--red);color:#fff;border-radius:10px;padding:1px 7px;margin-left:8px}
+[hidden]{display:none!important}
+.map{display:grid;gap:10px;margin-top:22px}
+.map .row{display:grid;grid-template-columns:minmax(0,1.1fr) 28px minmax(0,1fr) minmax(0,auto);gap:12px;align-items:center;background:var(--card);border-radius:10px;padding:14px 16px}
+.map .t b{display:block;font-size:17px}.map .t span,.map .d span{font-size:14px;color:var(--mut)}
+.map .ar{color:var(--lap);font-size:22px;text-align:center}
+.map .d b{display:block;font-size:16px}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:14px;white-space:nowrap;color:#fff;background:var(--lap)}
+.chip.r{background:var(--red)}.chip.o{background:var(--och)}.chip.g{background:var(--mut)}
+.pipe{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr);align-items:center;margin:18px 0}
+.pipe div{background:var(--card);border:2px solid var(--lap);border-radius:10px;padding:14px;font-size:15px;height:100%}
+.pipe div b{display:block;font-size:16px;margin-bottom:2px}
+.pipe .out{background:var(--lapf);color:#fff;border-color:var(--lapf)}
+.pipe i{text-align:center;color:var(--lap);font-style:normal;font-size:22px}
+.scale div{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px;margin:8px 0}
+.scale .bar{height:18px;background:var(--rule);border-radius:9px;overflow:hidden}.scale .bar i{display:block;height:100%;background:var(--lap);min-width:6px;border-radius:9px}
+.scale .bar i.f{background:repeating-linear-gradient(90deg,var(--lap) 0 6px,transparent 6px 10px);opacity:.5}
+.scale b{text-align:right}
+.mx td,.mx th{text-align:center}.mx td:first-child,.mx th:first-child{text-align:left}
+.y,.p,.no{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:12px;white-space:nowrap}
+.y{background:var(--lapf);color:#fff}.p{background:var(--och);color:#fff}.no{background:var(--rule);color:var(--mut)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:var(--card);border-radius:10px;padding:16px 16px 16px 60px;position:relative;font-size:16px}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+code{font-size:14px;background:var(--band2);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+@media(max-width:700px){.map .row{grid-template-columns:minmax(0,1fr)}.map .ar{transform:rotate(90deg);width:28px}
+ .pipe{grid-template-columns:minmax(0,1fr)}.pipe i{transform:rotate(90deg);padding:4px 0}.scale div{grid-template-columns:7em minmax(0,1fr) 4em}}
+@media(max-width:860px){.cols,.res{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .spec{grid-template-columns:minmax(0,1fr);border-left:4px solid var(--rule);margin-left:8px}
+ .spec>div{padding:0 0 18px 22px}.spec>div::before{display:none}.spec>div::after{left:-14px;top:2px}
+ .verdict{grid-template-columns:minmax(0,1fr)}.verdict .not{border:2px solid var(--red);border-top:0;border-radius:0 0 12px 12px}
+ .watch{grid-template-columns:minmax(0,1fr)}.stats b{font-size:28px}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero"><div class="in">
+ <h1>New tools are moving biblical scholarship more than new theories</h1>
+ <p class="lede">AI dating of the Dead Sea Scrolls, statistical tests of source criticism and the first fully read Herculaneum scroll are changing old arguments. The big fights about the Pentateuch, David and the Gospels go on. For minimalism, the verdict is mixed: its methods are now normal practice, but a Hellenistic Hebrew Bible is still a minority view.</p>
+ <div class="figs">
+  <div><b>135</b><span>undated scrolls given AI-predicted dates by the Enoch model (June 2025)</span></div>
+  <div><b>~120 yrs</b><span>older: one Ecclesiastes scroll's date moved from 175–125 to 300–240 BCE</span></div>
+  <div><b>1st</b><span>fully unrolled and read Herculaneum scroll, PHerc. 1667 (June 2026)</span></div>
+  <div><b>8+</b><span>US and Canadian religion departments or programs cut or closing, 2025–2026</span></div>
+ </div>
+</div></header>
+
+<div class="tabs scroll" role="tablist" aria-label="Views">
+ <a href="#overview" id="tab-main" role="tab">Full report</a><a href="#ai" id="tab-ai" role="tab">AI &amp; computation<span class="new">New</span></a>
+</div>
+
+<div id="v-main">
+<nav class="scroll" aria-label="Sections">
+ <a href="#hebrew-bible">Hebrew Bible</a><a href="#minimalism">Minimalism</a><a href="#new-testament">New Testament</a><a href="#tech">AI teaser</a><a href="#timeline">2025–26 timeline</a><a href="#field">The field</a><a href="#watch">What to watch</a><a href="#resources">Resources</a>
+</nav>
+
+<section class="band" id="hebrew-bible"><div class="in">
+ <h2>When was the Pentateuch written? The center sits in the Persian period</h2>
+ <p>The classic JEDP model is no longer the default. The live argument is about <em>how</em> the Torah was put together, and the field's middle has moved much later than it was 50 years ago.</p>
+ <div class="fig" style="height:300px"><svg id="penta" role="img" aria-label="Dating spectrum of the Pentateuch: monarchic core 800 to 586 BCE, neo-documentary compiler 539 to 400 BCE, European redaction final shape 539 to 332 BCE, Copenhagen School Hellenistic 332 to 150 BCE"></svg></div>
+ <p class="note">Bars are approximate readings of each camp, not exact claims. Faint bars mark earlier sources or layers; solid bars mark when the camp thinks the Torah took shape. The ring marks Gmirkin's proposed date of about 273–272 BCE.</p>
+ <div class="cols">
+  <div><h3>European redaction model</h3><p>Konrad Schmid, Erhard Blum, Thomas Römer and others see long, layered editing of once-separate blocks, like the patriarch and Exodus stories. This is the majority view in Europe.</p></div>
+  <div><h3>Neo-Documentarians</h3><p>Joel Baden, Jeffrey Stackert and Baruch Schwartz revived separate J, E, P and D sources joined by one compiler, who Baden places in the Persian period.</p></div>
+  <div><h3>Linguistic counter-current</h3><p>Ronald Hendel and Jan Joosten (<em>How Old Is the Hebrew Bible?</em>, 2018) argue the Torah's Classical Hebrew points to the monarchy. This is the strongest challenge to late dating.</p></div>
+ </div>
+
+ <h2 style="margin-top:48px">David and Solomon: the field settled on a "small, real David"</h2>
+ <p>Finkelstein's Low Chronology made a grand kingdom hard to defend. Khirbet Qeiyafa and newer syntheses pushed many scholars back toward a modest tenth-century kingdom in Judah.</p>
+ <div class="spec">
+  <div><b>No tenth-century kingdom</b><span class="who">Thompson, Lemche (1990s)</span><span class="tag">Lost ground</span></div>
+  <div><b>Low Chronology</b><span class="who">Finkelstein, Tel Aviv school</span><span class="tag">Still influential</span></div>
+  <div class="on"><b>Small, real United Monarchy</b><span class="who">Faust &amp; Farber (2025), Garfinkel</span><span class="tag">Where most now sit</span></div>
+  <div><b>Solomonic empire</b><span class="who">Few serious defenders</span></div>
+ </div>
+ <p class="note">Position of the center is a reading of the current literature, not a survey. Key book: Faust &amp; Farber, <em>The Bible's First Kings</em> (Cambridge, 2025).</p>
+ <div class="two" style="margin-top:28px">
+  <div><h3>Where Yahweh came from</h3><p>The southern-origin view is most favored: Edom, Seir, Midian or the Arabah (Römer, <em>The Invention of God</em>). Daniel Fleming disagrees and looks north; Amzallag links Yahweh to copper metalworking. Monotheism is now treated as a late, gradual development.</p></div>
+  <div><h3>Scribes and literacy</h3><p>AI handwriting analysis of the Arad letters (around 600 BCE) suggests many writers in one small fort. That points to fairly wide literacy in late Judah, which bears on when long books <em>could</em> have been written.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="minimalism"><div class="in">
+ <h2>Minimalism won the method war but not yet the dating war</h2>
+ <p>Even sympathizers put it this way. A shrinking, mostly European group still argues for a Hellenistic Bible, and the movement lost its most productive voice in 2025.</p>
+ <div class="verdict">
+  <div class="won"><b>Absorbed into the mainstream</b><p>Reading the Bible as late, ideological literature; writing the history of Palestine from archaeology first; stressing Persian and Hellenistic scribes.</p></div>
+  <div class="not"><b class="rub">Still a minority view</b><p>That the Hebrew Bible was composed in the Hellenistic era. No major chair defends it as a program, and no 2024–2026 study has shifted the consensus.</p></div>
+ </div>
+ <div class="two">
+  <div>
+   <h3>Milestones</h3>
+   <ol class="tl">
+    <li><time>2005</time>Thompson, <em>The Messiah Myth</em></li>
+    <li><time>2006</time>Gmirkin, <em>Berossus and Genesis, Manetho and Exodus</em> dates the Pentateuch to about 273–272 BCE</li>
+    <li><time>2016</time>Gmirkin, <em>Plato and the Creation of the Hebrew Bible</em></li>
+    <li><time>2018</time>Philip Davies dies</li>
+    <li><time>2020</time>Thompson Festschrift, <em>Biblical Narratives, Archaeology and Historicity</em> (Pfoh, ed.)</li>
+    <li><time>2022</time>Lemche, <em>Back to Reason</em>; Gmirkin, <em>Plato's Timaeus and the Biblical Creation Accounts</em></li>
+    <li><time>2024</time>Two new Copenhagen International Seminar volumes (Diebner; Hjelm on Samaritans)</li>
+    <li class="k"><time>Jul 2025</time>Russell Gmirkin dies suddenly; a finished Kings manuscript is unpublished</li>
+    <li class="k"><time>Dec 2025</time>Warsaw "Dawn of Monotheism?" final conference, with Schmid, Adler, Nissinen and others</li>
+   </ol>
+  </div>
+  <div>
+   <h3>Who carries it forward</h3>
+   <table class="stack">
+    <thead><tr><th>Scholar</th><th>Base</th><th>Line of work</th></tr></thead>
+    <tbody>
+     <tr><td>Niels Peter Lemche</td><td>Copenhagen (emeritus)</td><td>The Hebrew Bible as Hellenistic literature</td></tr>
+     <tr><td>Thompson &amp; Ingrid Hjelm</td><td>Routledge series</td><td>Copenhagen International Seminar; Samaritan and Gerizim studies</td></tr>
+     <tr><td>Ł. Niesiołowski-Spanò</td><td>Warsaw</td><td>Leads the "Dawn of Monotheism?" project</td></tr>
+     <tr><td>Philippe Wajdenbaum</td><td>Brussels</td><td>Genesis–Kings as a Platonic epic</td></tr>
+     <tr><td>Emanuel Pfoh</td><td>Argentina</td><td>Hellenistic shaping with older traditions kept</td></tr>
+    </tbody>
+   </table>
+   <p class="note" style="margin-top:12px">Ally, not minimalist: Yonatan Adler (<em>The Origins of Judaism</em>, 2022) finds no wide Torah observance in the archaeology before the Hasmonean era.</p>
+  </div>
+ </div>
+ <div class="card" style="margin-top:20px"><h3>Main criticisms to be ready for</h3><p>Linguistic dating (Hendel, Joosten). Claims that the Plato parallels are speculative (an <em>HTS</em> article). Van Seters' point that Gmirkin ignores echoes of Genesis–Exodus elsewhere in the Bible. And the Elephantine papyri debate: late-daters say the papyri show no Torah, while critics say that community was simply on the edge.</p></div>
+</div></section>
+
+<section class="band" id="new-testament"><div class="in">
+ <h2>New Testament: mainstream dates hold, second-century views get a hearing</h2>
+ <div class="fig" style="height:300px"><svg id="gospels" role="img" aria-label="Gospel dating: Mark about 70, Matthew and Luke 80 to 85, John 90 to 95; minority views put the Synoptics after 150 and a canonical edition in the mid-second century"></svg></div>
+ <p class="note">Approximate. Lapis = majority dates; red = minority proposals; faint = some scholars extend Luke-Acts and John into the early second century.</p>
+ <div class="cols">
+  <div><h3>Historical Jesus</h3><p>Research is consolidating around memory studies (Crossley &amp; Keith, <em>The Next Quest</em>, 2024). Richard Carrier's mythicism has a peer-reviewed foothold but meets formal rebuttals, not acceptance (Gullotta 2017; Gregor et al. 2025; McGrath 2026).</p></div>
+  <div><h3>Marcion first?</h3><p>Klinghardt, Vinzent and BeDuhn argue Marcion's Gospel came before canonical Luke. Judith Lieu takes a middle view. Most still think Marcion edited Luke, but the idea is now taken seriously.</p></div>
+  <div><h3>Paul within Judaism</h3><p>The liveliest view in Pauline studies (Fredriksen; Thiessen, <em>A Jewish Paul</em>): Paul never left Judaism and wrote only to gentiles. On the Synoptic Problem, Mark came first; Q, Farrer and Garrow's model compete.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="tech"><div class="in">
+ <h2>AI is pushing some Dead Sea Scrolls older</h2>
+ <p>The Enoch model, AI tests of the Pentateuch's sources and the reading of the Herculaneum scrolls are the most important new results in the field. The AI &amp; computation tab covers them in depth, with charts and ways to try the tools yourself.</p>
+ <p><a href="#ai" style="font-weight:700">Open the AI &amp; computation tab</a></p>
+</div></section>
+
+<section class="band" id="timeline"><div class="in">
+ <h2>Two years of news, from AI papers to new finds</h2>
+ <div class="keys" id="keys"></div>
+ <div class="fig" id="tlfig" style="height:330px"><svg id="news" role="img" aria-label="Timeline of key events January 2025 to November 2026 by area"></svg></div>
+ <ol class="legend" id="legend"></ol>
+ <p class="note">Several 2026 finds come from news reports, not final publications, so their meaning may change.</p>
+</div></section>
+
+<section class="band alt" id="field"><div class="in">
+ <h2>Jobs are shrinking while public interest grows</h2>
+ <div class="two">
+  <div>
+   <table class="stack">
+    <thead><tr><th>Institution</th><th>What happened</th></tr></thead>
+    <tbody>
+     <tr><td>Virginia Tech</td><td>Religion and Culture department closing July 1, 2027</td></tr>
+     <tr><td>University of Oregon</td><td>Moved to eliminate Religious Studies</td></tr>
+     <tr><td>UNC Greensboro</td><td>Religious studies cut</td></tr>
+     <tr><td>UNC Asheville</td><td>Religious studies and ancient Mediterranean studies cut</td></tr>
+     <tr><td>Drake</td><td>Religion major ended</td></tr>
+     <tr><td>Kansas</td><td>Graduate admissions in religious studies suspended</td></tr>
+     <tr><td>Houston</td><td>Religious studies major phased out by 2032</td></tr>
+     <tr><td>Calgary</td><td>Classics and Religion department dissolved</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div>
+   <h3>Scholars on social media</h3>
+   <p>Dan McClellan's <em>The Bible Says So</em> (2025) debuted at No. 7 on the <em>New York Times</em> nonfiction list; his publisher says he has over a million followers. Bart Ehrman and Kipp Davis also shape public views more than journals do.</p>
+   <h3>Other trends</h3>
+   <p>Feminist, queer, Black and decolonial readings are fully established (SBL 2026 honored Phyllis Trible). Septuagint and textual criticism are central because the Dead Sea Scrolls show how fluid the text was.</p>
+   <p><span class="rub">For you:</span> independent scholarship, as Gmirkin showed, is now a normal path, not a fallback.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="watch"><div class="in">
+ <h2>What to watch next</h2>
+ <ul class="watch">
+  <li><b>Gmirkin's Kings manuscript</b>: Solomon modeled on Shalmaneser III. Publication not confirmed.</li>
+  <li><b>Warsaw conference volume</b>: the best sign of whether Persian vs. Hellenistic framing shifts.</li>
+  <li><b>Enoch on more scrolls</b>: applied to the rest of 1,000+ manuscripts, and whether older dates hold.</li>
+  <li><b>More Herculaneum readings</b>, especially any Jewish-related Hellenistic texts.</li>
+  <li><b>Stylometry follow-ups</b>: any attempt at relative dating of P, D and the Deuteronomistic History.</li>
+  <li><b>Tel Aviv replies</b> to Faust &amp; Farber.</li>
+  <li><b>SBL 2027</b> (Washington DC, Nov 20–23): Pentateuch, Persian Yehud and Marcion sessions.</li>
+  <li><b>More department closures</b>, and whether SBL and AAR advocacy slows them.</li>
+ </ul>
+</div></section>
+
+<section class="band alt" id="resources"><div class="in">
+ <h2>Free and low-cost ways to keep up</h2>
+ <div class="res">
+  <div class="card"><h3>Read</h3><p><a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0323185">Enoch paper (PLOS One)</a>, <a href="https://bibleinterp.arizona.edu/">The Bible and Interpretation</a>, <a href="https://hts.org.za/index.php/hts/article/view/7432/22081">HTS: Platonism and the Bible(s)</a>, Review of Biblical Literature, Reading Religion.</p></div>
+  <div class="card"><h3>Try it yourself</h3><p><a href="https://zenodo.org/records/13319794">Enoch code and data (Zenodo)</a>, Leon Levy Dead Sea Scrolls Digital Library, ETCBC Hebrew database, <a href="https://scrollprize.org/">scrollprize.org</a>. Running a test is the most realistic way for an outsider to publish something new.</p></div>
+  <div class="card"><h3>Listen and join</h3><p>Data Over Dogma, Ehrman's blog, Kipp Davis, James McGrath's ReligionProf. SBL membership adds free virtual events from 2026. Read Vridar and earlywritings.com critically: they lean minimalist.</p></div>
+ </div>
+ <p class="note" style="margin-top:22px">Suggested niches where late dating is still open: Persian-period scribes in Yehud, Samaritan and Gerizim origins, when the Torah became authoritative, and the Greek translation evidence.</p>
+</div></section>
+
+</div>
+
+<div id="v-ai" hidden>
+<nav class="scroll" aria-label="AI sections">
+ <a href="#ai-map">Tools &amp; debates</a><a href="#ai-enoch">Dating scrolls</a><a href="#ai-stylometry">Who wrote what</a><a href="#ai-herculaneum">Herculaneum</a><a href="#ai-limits">What AI can't do yet</a><a href="#ai-try">Try it yourself</a>
+</nav>
+
+<section class="band" id="ai-map"><div class="in">
+ <h2>Computers are now testing questions scholars argued about for a century</h2>
+ <p>Each new tool affects a different debate. None of them settles when the biblical books were <em>written</em>, but together they are narrowing the options.</p>
+ <div class="map">
+  <div class="row"><div class="t"><b>Enoch model</b><span>Radiocarbon dates + machine learning on handwriting</span></div><div class="ar" aria-hidden="true">&#8594;</div><div class="d"><b>How old the scroll copies are</b><span>and so how late the books could have been written</span></div><span class="chip r">Pushes dates older</span></div>
+  <div class="row"><div class="t"><b>Word-frequency stylometry</b><span>Counting function words across Genesis–Kings</span></div><div class="ar" aria-hidden="true">&#8594;</div><div class="d"><b>Pentateuch sources</b><span>P, D, the Deuteronomistic History</span></div><span class="chip">Confirms source divisions</span></div>
+  <div class="row"><div class="t"><b>Algorithmic handwriting analysis</b><span>The Arad letters, around 600 BCE</span></div><div class="ar" aria-hidden="true">&#8594;</div><div class="d"><b>Literacy in Judah</b><span>when long books could have been written</span></div><span class="chip o">Suggests wide literacy</span></div>
+  <div class="row"><div class="t"><b>Virtual unwrapping</b><span>CT scans + AI ink detection</span></div><div class="ar" aria-hidden="true">&#8594;</div><div class="d"><b>Hellenistic intellectual world</b><span>texts no one could open</span></div><span class="chip">Recovers lost texts</span></div>
+  <div class="row"><div class="t"><b>Transformer models (MiqraBERT)</b><span>Language models trained on Biblical Hebrew</span></div><div class="ar" aria-hidden="true">&#8594;</div><div class="d"><b>Parallels between passages</b><span>who borrowed from whom</span></div><span class="chip g">Early stage</span></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="ai-enoch"><div class="in">
+ <h2>The Enoch model: some scrolls are older than their handwriting suggested</h2>
+ <p>Mladen Popović's team at Groningen published Enoch in <em>PLOS One</em> on June 4, 2025. Before Enoch, scrolls were mostly dated by experts comparing letter shapes. Enoch ties those shapes to hard radiocarbon dates.</p>
+ <div class="pipe">
+  <div><b>1. Radiocarbon</b>27 new carbon-14 dates from scroll samples</div><i aria-hidden="true">&#8594;</i>
+  <div><b>2. Train</b>A statistical model (Bayesian ridge regression) learns letter shapes from 24 dated samples, using Leon Levy library images</div><i aria-hidden="true">&#8594;</i>
+  <div class="out"><b>3. Predict</b>Dates for 135 scrolls that had none from carbon-14</div>
+ </div>
+ <div class="two">
+  <div>
+   <h3>How far it has reached</h3>
+   <div class="scale">
+    <div><span>Training samples</span><span class="bar"><i style="width:2.4%"></i></span><b>24</b></div>
+    <div><span>Scrolls dated</span><span class="bar"><i style="width:13.5%"></i></span><b>135</b></div>
+    <div><span>All DSS manuscripts</span><span class="bar"><i class="f" style="width:100%"></i></span><b>1,000+</b></div>
+   </div>
+   <p class="note">The team calls this a first step. Bar widths use the 1,000+ total as the scale.</p>
+   <div style="margin-top:18px"><strong>79%</strong> of Enoch's dates matched what experts judged from the handwriting<div class="meter" role="img" aria-label="79 percent"><i style="width:79%"></i></div></div>
+   <p style="margin-top:14px;font-size:16px">Where they differed, radiocarbon and Enoch usually pointed <span class="rub">older</span>. Two biblical fragments now appear to date to about the time of their presumed authors.</p>
+  </div>
+  <div>
+   <h3>Example: one Ecclesiastes manuscript</h3>
+   <div class="fig" style="height:170px"><svg id="eccl" role="img" aria-label="Ecclesiastes manuscript: handwriting date 175 to 125 BCE, Enoch date 300 to 240 BCE"></svg></div>
+   <div class="card" style="margin-top:12px"><h3>Why it matters for minimalism</h3><p>If copies are older, there is less time between when a book was written and when it was copied. That is a quiet but real problem for very late dates for some books. The Hellenistic thesis has to make room for these results.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="ai-stylometry"><div class="in">
+ <h2>Stylometry is testing source criticism with statistics</h2>
+ <div class="two">
+  <div>
+   <p>Source critics split the Pentateuch into strands by argument and close reading. Stylometry asks a computer whether the strands really differ in how often they use common words.</p>
+   <h3>Genesis–Kings word-frequency study</h3>
+   <p>Faigenbaum-Golovin, Kipnis, Bühler, Piasetzky, Römer and Finkelstein, <em>PLOS One</em>, June 3, 2025. They found that Deuteronomy and the Deuteronomistic History (Joshua–Kings) resemble each other more than either resembles the Priestly writings. They also assigned disputed chapters to one tradition or another.</p>
+   <h3>Related work</h3>
+   <p>arXiv papers test Priestly vs. non-Priestly text in Genesis–Exodus and the Priestly vs. Holiness Code split in Leviticus. A 2026 arXiv paper, MiqraBERT, uses transformer language models to detect parallels between Biblical Hebrew passages.</p>
+  </div>
+  <div>
+   <div class="card"><h3>The catch</h3><p>So far these methods mostly <em>confirm</em> divisions scholars already proposed. They can't yet give absolute dates. The next big step to watch is <span class="rub">relative dating</span>: which of P, D and the Deuteronomistic History came first.</p></div>
+   <div class="card" style="margin-top:14px"><h3>Same team, earlier work: the Arad letters</h3><p>Since 2010 the Tel Aviv–Duke group has used algorithmic handwriting analysis on letters from the Arad fortress, around 600 BCE. They found many different writers in one small fort. They read that as fairly wide literacy in late Judah, which bears on when long books could have been written.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="ai-herculaneum"><div class="in">
+ <h2>The Herculaneum scrolls are being read for the first time in 2,000 years</h2>
+ <p>Scrolls carbonized by Vesuvius in 79 CE can't be opened. The Vesuvius Challenge, led by Brent Seales at the University of Kentucky, scans them and uses AI to find the ink. Its tools are open source.</p>
+ <div class="two">
+  <ol class="tl">
+   <li><time>May 2025</time>Title of PHerc. 172 read: Philodemus, <em>On Vices</em></li>
+   <li class="k"><time>June 25, 2026</time>First complete virtual unrolling and reading of a rolled scroll, PHerc. 1667 ("Scroll 4")</li>
+   <li class="k"><time>2026</time>PHerc. 139 identified as Philodemus, <em>On Gods</em>, Book 8, a previously unknown work</li>
+  </ol>
+  <div class="card"><h3>Why biblical scholars care</h3><p>It's indirect but big: Epicurean theology, a window into Hellenistic thinking, and a proven method for other burned or unopenable texts. Any Jewish-related Hellenistic text found this way would matter directly for late-dating debates.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="ai-limits"><div class="in">
+ <h2>What each method can and can't do yet</h2>
+ <div class="scroll">
+  <table class="mx" style="min-width:620px">
+   <thead><tr><th>Method</th><th>Dates the physical copy</th><th>Tests source divisions</th><th>Dates when a book was written</th></tr></thead>
+   <tbody>
+    <tr><td>Radiocarbon (carbon-14)</td><td><span class="y">Yes</span></td><td><span class="no">No</span></td><td><span class="p">Sets a latest date</span></td></tr>
+    <tr><td>Enoch (AI handwriting dating)</td><td><span class="y">Yes</span></td><td><span class="no">No</span></td><td><span class="p">Sets a latest date</span></td></tr>
+    <tr><td>Word-frequency stylometry</td><td><span class="no">No</span></td><td><span class="y">Yes</span></td><td><span class="no">Not yet</span></td></tr>
+    <tr><td>Transformer models</td><td><span class="no">No</span></td><td><span class="p">Early stage</span></td><td><span class="no">Not yet</span></td></tr>
+    <tr><td>Arad handwriting analysis</td><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="p">Shows when writing was possible</span></td></tr>
+    <tr><td>Virtual unwrapping</td><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="p">Recovers new evidence</span></td></tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="note" style="margin-top:12px">My summary of what the published studies claim. Both PLOS One studies are recent and still being evaluated by other scholars.</p>
+ <h3 style="margin-top:28px">What to watch</h3>
+ <ul class="watch">
+  <li><b>Enoch on the remaining scrolls</b>, and whether its older dates survive criticism.</li>
+  <li><b>Relative dating by stylometry</b> of P, D and the Deuteronomistic History.</li>
+  <li><b>More Herculaneum readings</b>, especially anything Jewish or non-Epicurean.</li>
+  <li><b>AI tested against linguistic dating</b>: could models check Hendel and Joosten's claims about Classical Hebrew?</li>
+ </ul>
+</div></section>
+
+<section class="band alt" id="ai-try"><div class="in">
+ <h2>Your coding background is an opening here</h2>
+ <p>The data and code are free, which makes this the most realistic way for someone outside a university to publish something new in the field.</p>
+ <ol class="steps">
+  <li><b>Get the Hebrew text as data.</b> The ETCBC database of the Hebrew Bible, used through the Python package <code>text-fabric</code>, gives every word with its grammar tagged.</li>
+  <li><b>Reproduce a published result.</b> Rerun a simple word-frequency comparison of Deuteronomy, Joshua–Kings and the Priestly texts, and check that you get the same groupings as the 2025 study.</li>
+  <li><b>Ask a minimalist question.</b> Test whether passages proposed as Hellenistic additions cluster apart from the rest. A negative result is still worth writing up.</li>
+  <li><b>Explore the scrolls.</b> The Enoch code and data are on Zenodo. Dicta's Hebrew language models and the Leon Levy scroll images are also free.</li>
+  <li><b>Share it.</b> Post the notebook on GitHub, write it up for The Bible and Interpretation, or propose a paper at SBL.</li>
+ </ol>
+ <div class="res" style="margin-top:22px">
+  <div class="card"><h3>Papers</h3><p><a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0323185">Enoch (PLOS One)</a>, <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12136314/">PMC full text</a>, <a href="https://arxiv.org/abs/2407.12013">arXiv 2407.12013</a>, <a href="https://arxiv.org/pdf/2503.07303">arXiv 2503.07303</a>, <a href="https://arxiv.org/pdf/2606.19638">MiqraBERT (arXiv 2606.19638)</a></p></div>
+  <div class="card"><h3>Code and data</h3><p><a href="https://zenodo.org/records/13319794">Enoch on Zenodo</a>, <a href="https://scrollprize.org/">scrollprize.org</a>, ETCBC / Text-Fabric, Dicta, Leon Levy Dead Sea Scrolls Digital Library</p></div>
+  <div class="card"><h3>News coverage</h3><p><a href="https://www.rug.nl/rcs/news/archive/2025/unlocking-the-timecode-of-the-dead-sea-scrolls?lang=en">Groningen on Enoch</a>, <a href="https://iid.duke.edu/news/ai-unveils-secrets-biblical-authorship-groundbreaking-study/">Duke on AI authorship</a>, <a href="https://uknow.uky.edu/research/day-herculaneum-scrolls-began-speaking-again">Kentucky on Herculaneum</a></p></div>
+ </div>
+</div></section>
+</div>
+
+
+<footer class="band"><div class="in">
+ <p>Compiled November 2026 from a research report. Some 2026 items come from news reports, and Thomas L. Thompson's current status could not be confirmed. Key sources:</p>
+ <ul>
+  <li><a href="https://www.rug.nl/about-ug/latest-news/news/archief2025/nieuwsberichten/dead-sea-scrolls-older-than-previously-thought?lang=en">University of Groningen: Dead Sea Scrolls older than thought</a></li>
+  <li><a href="https://www.cnn.com/2026/06/26/science/papyrus-scroll-vesuvius-ai-scli-intl">CNN: Herculaneum scroll read in full</a></li>
+  <li><a href="https://www.timesofisrael.com/despite-academic-battle-royal-a-new-book-returns-davids-kingdom-to-its-place-in-history/">Times of Israel: Faust &amp; Farber on David's kingdom</a></li>
+  <li><a href="https://judean-religions.historia.uw.edu.pl/news/warsaw-conference-dec-11-13-2025/">Warsaw "Dawn of Monotheism?" conference</a></li>
+  <li><a href="https://vridar.org/2025/07/22/russell-gmirkin/">Vridar: Russell Gmirkin (sympathetic blog)</a></li>
+  <li><a href="https://www.patheos.com/blogs/religionprof/2026/08/the-obsolete-paradigm-of-a-purely-mythical-jesus.html">McGrath on Carrier (2026)</a></li>
+  <li><a href="https://iid.duke.edu/news/ai-unveils-secrets-biblical-authorship-groundbreaking-study/">Duke: AI and biblical authorship</a></li>
+  <li><a href="https://www.divlaw.uzh.ch/dam/jcr:e5504a99-6c03-4f12-97c9-a36421fc1ad7/Schmid2021_Neo_Documentarian_Manifesto.pdf">Schmid, "The Neo-Documentarian Manifesto" (JBL 2021)</a></li>
+ </ul>
+</div></footer>
+
+<script>
+{
+const C={lap:'var(--lap)',red:'var(--red)',och:'var(--och)',mut:'var(--mut)'};
+const fy=y=>y<0?(-y)+' BCE':y+' CE';
+function rangeChart(s,cfg){
+ const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const narrow=W<520,padL=4,padR=10,top=34,rowH=cfg.rowH||56,base=H-22;
+  const x=v=>padL+(v-cfg.min)/(cfg.max-cfg.min)*(W-padL-padR);
+  let o='';
+  (cfg.periods||[]).forEach((p,i)=>{
+   const a=x(Math.max(p.from,cfg.min)),b=x(Math.min(p.to,cfg.max));
+   o+=`<rect x="${a}" y="0" width="${b-a}" height="${base}" fill="${i%2?'var(--band2)':'var(--band1)'}"/>`;
+   const nm=narrow&&p.short?p.short:p.name;
+   if(b-a>nm.length*6.8+10)o+=`<text x="${a+6}" y="19" class="pl">${nm}</text>`;
+  });
+  cfg.rows.forEach((r,i)=>{
+   const y=top+i*rowH;
+   o+=`<text x="${padL}" y="${y+13}" class="rl">${narrow&&r.short?r.short:r.label}</text>`;
+   r.segs.forEach(g=>{const a=x(g.from),b=x(g.to);o+=`<rect x="${a}" y="${y+21}" width="${Math.max(b-a,6)}" height="14" rx="7" fill="${r.color}" opacity="${g.faint?0.3:1}"/>`;});
+   if(r.marker!=null){const m=x(r.marker);o+=`<circle cx="${m}" cy="${y+28}" r="7" fill="var(--bg)" stroke="${r.color}" stroke-width="3"/>`;}
+  });
+  const step=W<520?cfg.steps[0]:W<900?cfg.steps[1]:cfg.steps[2];
+  o+=`<line x1="${padL}" x2="${W-padR}" y1="${base}" y2="${base}" class="tk"/>`;
+  for(let t=Math.ceil(cfg.min/step)*step;t<=cfg.max;t+=step){
+   const tx=x(t),an=tx<34?'start':tx>W-34?'end':'middle';
+   o+=`<line x1="${tx}" x2="${tx}" y1="${base}" y2="${base+5}" class="tk"/><text x="${tx}" y="${H-3}" class="tl" text-anchor="${an}">${fy(t)}</text>`;
+  }
+  s.innerHTML=o;
+ };
+ const ro=new ResizeObserver(draw);ro.observe(s);
+}
+
+rangeChart(document.getElementById('penta'),{min:-1000,max:-100,steps:[300,200,100],
+ periods:[{from:-1000,to:-586,name:'Iron Age II · kingdoms',short:'Iron Age II'},{from:-586,to:-539,name:'Exile',short:'Exile'},{from:-539,to:-332,name:'Persian · center of gravity',short:'Persian'},{from:-332,to:-100,name:'Hellenistic',short:'Hellenistic'}],
+ rows:[
+  {label:'Hendel & Joosten: monarchic-era core',short:'Monarchic core',color:C.och,segs:[{from:-800,to:-586}]},
+  {label:'Neo-Documentarians: Persian-era compiler',short:'Neo-documentary',color:C.lap,segs:[{from:-850,to:-560,faint:1},{from:-539,to:-400}]},
+  {label:'European redaction: final shape Persian',short:'European redaction',color:C.lap,segs:[{from:-650,to:-545,faint:1},{from:-539,to:-332}]},
+  {label:'Copenhagen School: Hellenistic composition',short:'Copenhagen (Hellenistic)',color:C.red,segs:[{from:-332,to:-150}],marker:-273}
+ ]});
+
+rangeChart(document.getElementById('gospels'),{min:40,max:200,steps:[50,25,20],
+ periods:[{from:40,to:100,name:'First century'},{from:100,to:200,name:'Second century'}],
+ rows:[
+  {label:'Mark: about 70 CE',short:'Mark ~70',color:C.lap,segs:[{from:66,to:74}]},
+  {label:'Matthew and Luke: 80–85 CE',short:'Matthew, Luke',color:C.lap,segs:[{from:80,to:85},{from:86,to:115,faint:1}]},
+  {label:'John: 90–95 CE',short:'John',color:C.lap,segs:[{from:90,to:95},{from:96,to:115,faint:1}]},
+  {label:'Vinzent: Synoptics after about 150 CE',short:'Vinzent: after 150',color:C.red,segs:[{from:150,to:180}]}
+ ]});
+
+rangeChart(document.getElementById('eccl'),{min:-350,max:-100,steps:[100,50,50],rowH:52,
+ rows:[
+  {label:'Handwriting date: 175–125 BCE',short:'Handwriting: 175–125 BCE',color:C.mut,segs:[{from:-175,to:-125}]},
+  {label:'Enoch prediction: 300–240 BCE',short:'Enoch: 300–240 BCE',color:C.red,segs:[{from:-300,to:-240}]}
+ ]});
+
+const lanes=[{k:'tech',n:'Methods & tech',c:'#1f4aa8'},{k:'arch',n:'Archaeology',c:'#a07a1f'},{k:'min',n:'Minimalism',c:'#c8371f'},{k:'nt',n:'New Testament',c:'#6a4fb0'},{k:'prof',n:'The profession',c:'#4d6070'}];
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ev=[
+ ['prof',3,"McClellan's The Bible Says So becomes a bestseller"],
+ ['tech',4,'Title of Herculaneum scroll PHerc. 172 read'],
+ ['tech',5,'AI word-frequency study of Genesis–Kings'],
+ ['tech',5,'Enoch AI model redates Dead Sea Scrolls'],
+ ['min',6,'Russell Gmirkin dies'],
+ ['prof',7,'Virginia Tech announces department closure'],
+ ['arch',9,'First Assyrian cuneiform text found in Jerusalem'],
+ ['prof',9,'AAR president warns of department cuts'],
+ ['min',11,'Warsaw "Dawn of Monotheism?" conference'],
+ ['arch',12,'Pilgrimage Road opens in Jerusalem'],
+ ['nt',12,'Free Inquiry runs a pro-mythicist piece'],
+ ['arch',13,'Seal of Makhach son of Amihai, excavated'],
+ ['arch',14,'Infant mass grave at Tel Azekah'],
+ ['arch',15,'Fortress reassigned to Israelite builders'],
+ ['arch',17,"Cultic stone linked to Hezekiah's reform"],
+ ['tech',17,'PHerc. 1667 read in full'],
+ ['prof',17,'Virginia Tech closure set for July 2027'],
+ ['arch',18,'Figurine mold found in Jerusalem'],
+ ['arch',18,'Charred beams from the 586 BCE destruction'],
+ ['nt',18,'Free Inquiry critique of Carrier'],
+ ['nt',19,'McGrath review: mythicism still obsolete'],
+ ['prof',22,'SBL 2026 annual meeting']
+];
+const lc=k=>lanes.find(l=>l.k===k).c;
+const ml=m=>M[m%12]+' '+(2025+Math.floor(m/12));
+document.getElementById('keys').innerHTML=lanes.map(l=>`<span><i style="background:${l.c}"></i>${l.n}</span>`).join('');
+document.getElementById('legend').innerHTML=ev.map((e,i)=>`<li><span class="d" style="background:${lc(e[0])}">${i+1}</span><span><time>${ml(e[1])}</time>${e[2]}</span></li>`).join('');
+const ns=document.getElementById('news'),fig=document.getElementById('tlfig');
+const drawNews=()=>{
+ const W=ns.clientWidth;if(!W)return;
+ const r=W<520?8:10,padL=r+4,padR=r+4,x=m=>padL+m/22*(W-padL-padR);
+ let y=8,o='';
+ lanes.forEach(l=>{
+  const pts=[];ev.forEach((e,i)=>{if(e[0]===l.k)pts.push({i,cx:x(e[1])});});
+  const lv=[];pts.forEach(p=>{let k=0;while(lv.some(q=>q.k===k&&Math.abs(q.cx-p.cx)<2*r+2))k++;p.k=k;lv.push(p);});
+  const depth=Math.max(0,...pts.map(p=>p.k));
+  o+=`<text x="2" y="${y+12}" class="pl">${l.n}</text>`;
+  const ly=y+22+r;
+  o+=`<line x1="${padL}" x2="${W-padR}" y1="${ly}" y2="${ly}" stroke="${l.c}" stroke-opacity=".25" stroke-width="2"/>`;
+  pts.forEach(p=>{const cy=ly+p.k*(2*r+2);o+=`<circle cx="${p.cx}" cy="${cy}" r="${r}" fill="${l.c}"/><text x="${p.cx}" y="${cy+4}" class="num" text-anchor="middle">${p.i+1}</text>`;});
+  y=ly+depth*(2*r+2)+r+10;
+ });
+ const ty=y+4;
+ o+=`<line x1="${padL}" x2="${W-padR}" y1="${ty}" y2="${ty}" class="tk"/>`;
+ [0,6,12,18].forEach(m=>{const tx=x(m);o+=`<line x1="${tx}" x2="${tx}" y1="${ty}" y2="${ty+5}" class="tk"/><text x="${tx}" y="${ty+19}" class="tl" text-anchor="${m===0?'start':'middle'}">${ml(m)}</text>`;});
+ const h=Math.ceil(ty+26);
+ if(Math.abs(fig.clientHeight-h)>1)fig.style.height=h+'px';
+ ns.innerHTML=o;
+};
+const nro=new ResizeObserver(drawNews);nro.observe(ns);
+const vm=document.getElementById('v-main'),va=document.getElementById('v-ai'),tm=document.getElementById('tab-main'),ta=document.getElementById('tab-ai');
+const route=()=>{const h=location.hash.slice(1);const ai=h.startsWith('ai');vm.hidden=ai;va.hidden=!ai;
+ tm.toggleAttribute('aria-current',!ai);ta.toggleAttribute('aria-current',ai);if(ai)ta.setAttribute('aria-current','page');else tm.setAttribute('aria-current','page');
+ const el=h&&h!=='ai'&&h!=='overview'?document.getElementById(h):null;
+ if(el)requestAnimationFrame(()=>el.scrollIntoView());else if(h==='ai'||h==='overview')window.scrollTo(0,document.querySelector('.tabs').offsetTop);};
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
